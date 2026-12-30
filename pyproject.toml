@@ -1,0 +1,39 @@
+[project]
+name = "oauth-gudenet-com"
+version = "0"
+description = "The public OAuth client files of apps at gudenet.com."
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = [
+    "actionlint-py>=1.7.12",
+    "mypy>=2.4",
+    "pre-commit>=4.6",
+    "pytest>=9.1",
+    "ruff>=0.17.0",
+    "zizmor>=1.30",
+]
+
+[tool.uv]
+# This is a website, not a Python package.
+package = false
+# Ignore releases younger than a week, so a compromised upload has time to be
+# noticed and yanked before it reaches the lock. Dependabot's cooldown matches.
+exclude-newer = "7 days"
+# Dependabot uses uv 0.12.18 to update the lock on Python 3.11.
+# Use uv 0.13 or newer to download the final release of Python 3.15.
+required-version = ">=0.12.18"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "SIM", "RET", "RUF", "PTH"]
+ignore = [
+    "E501", # line too long (handled by the formatter)
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
